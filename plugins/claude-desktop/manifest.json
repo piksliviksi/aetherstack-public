@@ -1,0 +1,43 @@
+{
+  "manifest_version": "0.3",
+  "name": "aetherstack-projects",
+  "display_name": "AetherStack Projects",
+  "version": "0.3.353",
+  "description": "Use the local AetherStack Hub to work with shared projects and ask Ground Truth questions.",
+  "author": { "name": "AetherStack" },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "tools_generated": true,
+  "server": {
+    "type": "node",
+    "entry_point": "server.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server.cjs"],
+      "env": {
+        "AETHER_DESKTOP_HUB_PORT": "${user_config.hub_port}",
+        "AETHER_DESKTOP_HUB_TOKEN": "${user_config.hub_token}"
+      }
+    }
+  },
+  "user_config": {
+    "hub_port": {
+      "type": "number",
+      "title": "Local Hub port",
+      "description": "The port of your AetherStack Hub on this computer.",
+      "default": 8766,
+      "min": 1,
+      "max": 65535
+    },
+    "hub_token": {
+      "type": "string",
+      "title": "Hub access token",
+      "description": "Leave blank for the local desktop edition. For a Hub with authentication enabled, use your own Hub access token.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": ["win32", "darwin", "linux"],
+    "runtimes": { "node": ">=20" }
+  }
+}
