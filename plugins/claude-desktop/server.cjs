@@ -8,6 +8,30 @@ const port = process.env.AETHER_DESKTOP_HUB_PORT || "8766";
 const token = (process.env.AETHER_DESKTOP_HUB_TOKEN || "").trim();
 const requests = new Map();
 const lines = createInterface({ input: process.stdin, crlfDelay: Infinity });
+const presetId = { type: "string", pattern: "^[A-Za-z0-9][A-Za-z0-9_-]*$" };
+const presetTools = [
+  { name: "list_presets", description: "List the local AetherStack Hub's current presets, IDs and readiness.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false } },
+  { name: "run_preset", description: "Send the user's task to an AetherStack preset. For a coding task use coding. Return the Hub answer and report its status and reasons, including Incomplete.",
+    inputSchema: { type: "object", required: ["preset", "goal"], additionalProperties: false,
+      properties: { preset: presetId, goal: { type: "string", minLength: 1 }, model: { type: "string", description: "Model ID for the explicit llm preset only." } } } },
+];
+
+function projectPresetRun(run, requested) {
+  const synthesis = run.synthesis || {};
+  const trace = run.service_trace || {};
+  const single = ["direct", "llm"].includes(run.service_id) || run.auto_mode === true;
+  const selected = trace.selected_service_id || run.service_id;
+  const correctService = selected && (requested === "auto" || selected === requested);
+  const complete = correctService && run.ok === true && run.answer?.trim() && !run.honest_incomplete &&
+    !run.degraded && (single || (synthesis.completed === true && synthesis.final_answer_returned === true &&
+      synthesis.coverage?.status === "complete"));
+  return { status: complete ? "Complete" : "Incomplete", requested_preset: requested, selected_preset: selected,
+    answer: run.answer || "", planned_model_order: trace.planned_model_order || run.model_chain || [],
+    contributing_models: synthesis.input_models || run.contributing_models || (single && run.model ? [run.model] : []),
+    synthesis_completed: synthesis.completed === true,
+    reasons: [...new Set([...(run.degraded_reasons || []), ...(synthesis.coverage?.reason_codes || [])])] };
+}
 
 function reply(id, value) {
   process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id, ...value }) + "\n");
@@ -22,7 +46,7 @@ function fail(message, code, detail) {
   }
 }
 
-async function readJson(response) {
+async function readJson(response, limit = maxBytes) {
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let length = 0;
@@ -32,7 +56,7 @@ async function readJson(response) {
       const { value, done } = await reader.read();
       if (done) return JSON.parse(text + decoder.decode());
       length += value.byteLength;
-      if (length > maxBytes) throw new RangeError("response too large");
+      if (length > limit) throw new RangeError("response too large");
       text += decoder.decode(value, { stream: true });
     }
   } finally {
@@ -53,7 +77,9 @@ async function forward(message) {
     return;
   }
   if (hasId) requests.set(message.id, controller);
-  const timeout = setTimeout(() => controller.abort(), message.method === "tools/call" ? 240000 : 10000);
+  const tool = message.method === "tools/call" && message.params?.name;
+  const isPreset = presetTools.some(item => item.name === tool);
+  const timeout = setTimeout(() => controller.abort(), tool === "run_preset" ? 900000 : tool ? 240000 : 10000);
   timeout.unref();
   const headers = {
     "Content-Type": "application/json",
@@ -62,10 +88,25 @@ async function forward(message) {
   };
   if (token) headers.Authorization = "Bearer " + token;
   try {
-    const response = await fetch(`http://127.0.0.1:${port}/mcp`, {
-      method: "POST",
+    const args = message.params?.arguments ?? {};
+    let path = "/mcp";
+    let body = message;
+    if (isPreset) {
+      const listing = tool === "list_presets";
+      const allowed = listing ? [] : ["preset", "goal", "model"];
+      if (!args || typeof args !== "object" || Array.isArray(args) || Object.keys(args).some(k => !allowed.includes(k)) ||
+          (!listing && (typeof args.preset !== "string" || !new RegExp(presetId.pattern).test(args.preset) ||
+            typeof args.goal !== "string" || !args.goal.trim() ||
+            (args.model !== undefined && (args.preset !== "llm" || typeof args.model !== "string" || !args.model.trim()))))) {
+        return fail(message, -32602, "Invalid preset arguments. Use list_presets to find a preset ID.");
+      }
+      path = listing ? "/api/services" : `/api/services/${args.preset}/run`;
+      body = listing ? undefined : { goal: args.goal, verify: true, ...(args.model && { model: args.model }) };
+    }
+    const response = await fetch(`http://127.0.0.1:${port}${path}`, {
+      method: body === undefined ? "GET" : "POST",
       headers,
-      body: JSON.stringify(message),
+      body: JSON.stringify(body),
       redirect: "error",
       signal: controller.signal,
     });
@@ -81,10 +122,20 @@ async function forward(message) {
       fail(message, -32000, detail);
       return;
     }
-    const result = await readJson(response);
+    const result = await readJson(response, isPreset ? 8 * 1024 * 1024 : maxBytes);
+    if (isPreset) {
+      const output = tool === "list_presets"
+        ? { presets: result.services.map(({ id, label, summary, ready, model_options }) =>
+          ({ id, label, summary, ready, ...(id === "llm" && { models: (model_options || []).map(item => item.model) }) })) }
+        : projectPresetRun(result, args.preset);
+      return reply(message.id, { result: { content: [{ type: "text", text: JSON.stringify(output) }], structuredContent: output } });
+    }
     if (result?.jsonrpc !== "2.0" || result.id !== message.id ||
         (!Object.hasOwn(result, "result") && !Object.hasOwn(result, "error"))) {
       throw new Error("invalid Hub response");
+    }
+    if (message.method === "tools/list" && Array.isArray(result.result?.tools) && !result.result.nextCursor) {
+      result.result.tools.push(...presetTools.filter(tool => !result.result.tools.some(item => item.name === tool.name)));
     }
     reply(message.id, Object.hasOwn(result, "error") ? { error: result.error } : { result: result.result });
   } catch (error) {

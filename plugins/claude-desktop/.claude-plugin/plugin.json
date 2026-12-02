@@ -1,7 +1,7 @@
 {
   "name": "aetherstack-projects",
   "version": "0.3.353",
-  "description": "Use the local AetherStack Hub to list shared projects and ask Ground Truth questions.",
+  "description": "Run AetherStack presets for coding and other tasks, work with shared projects, and ask Ground Truth questions.",
   "author": { "name": "AetherStack" },
   "mcpServers": {
     "aetherstack-projects": {

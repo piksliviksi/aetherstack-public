@@ -1,6 +1,6 @@
 # AetherStack Projects for Claude Desktop
 
-This desktop extension connects Claude to the AetherStack Hub on the same computer. It exposes the Hub's project and Ground Truth tools, including project listings, shared records, and cited answers from the configured Ground Truth model team. The Hub controls project permissions and invitation confirmations.
+Ask Claude to “Use AetherStack's coding preset to write a Python function and tests.” Claude can discover available presets with `list_presets` and send the task to the local Hub with `run_preset`. The result includes the answer, completion status, participating models, and any reported gaps. The same connector supports shared projects, invitations, and cited Ground Truth answers.
 
 ### Claude Desktop plugin upload (Cowork)
 

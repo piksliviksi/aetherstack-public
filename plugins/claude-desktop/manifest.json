@@ -3,7 +3,7 @@
   "name": "aetherstack-projects",
   "display_name": "AetherStack Projects",
   "version": "0.3.353",
-  "description": "Use the local AetherStack Hub to work with shared projects and ask Ground Truth questions.",
+  "description": "Run AetherStack presets for coding and other tasks, work with shared projects, and ask Ground Truth questions.",
   "author": { "name": "AetherStack" },
   "license": "PolyForm-Noncommercial-1.0.0",
   "tools_generated": true,
