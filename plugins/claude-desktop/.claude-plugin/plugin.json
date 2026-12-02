@@ -1,0 +1,12 @@
+{
+  "name": "aetherstack-projects",
+  "version": "0.3.353",
+  "description": "Use the local AetherStack Hub to list shared projects and ask Ground Truth questions.",
+  "author": { "name": "AetherStack" },
+  "mcpServers": {
+    "aetherstack-projects": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server.cjs"]
+    }
+  }
+}

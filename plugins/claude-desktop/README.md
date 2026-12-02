@@ -2,6 +2,12 @@
 
 This desktop extension connects Claude to the AetherStack Hub on the same computer. It exposes the Hub's project and Ground Truth tools, including project listings, shared records, and cited answers from the configured Ground Truth model team. The Hub controls project permissions and invitation confirmations.
 
+### Claude Desktop plugin upload (Cowork)
+
+Start the local Hub and make sure Node.js 20 or later is available. In **Customize → Plugins**, upload the [ready-to-install plugin ZIP](https://github.com/piksliviksi/aetherstack-public/releases/download/claude-desktop-v0.3.353/aetherstack-projects-plugin-0.3.353.zip) directly. Open a Cowork session and ask Claude to list your AetherStack projects. The plugin connects to port 8766 by default and reads `AETHER_DESKTOP_HUB_PORT` and `AETHER_DESKTOP_HUB_TOKEN` from its environment if configured.
+
+### Claude Desktop chat extension
+
 1. Start AetherStack and check that its Hub is reachable at `http://127.0.0.1:8766`.
 2. In Claude Desktop, open **Settings → Desktop app → Extensions → Manage → Advanced settings → Install Extension** and select the `.mcpb` bundle.
 3. Keep the port at **8766** unless your local Hub uses another one. Enter your own Hub access token only if your Hub requires authentication.
