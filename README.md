@@ -1,13 +1,18 @@
 # AetherStack
 
-AetherStack runs local models and authenticated AI providers through one Hub. Use Auto for one model or select a team preset for a synthesized answer.
+Run local models and authenticated AI providers through one Hub. Choose one model for Auto or a team preset for a synthesized answer.
 
-| What you need | Where to get it |
-|---|---|
-| AetherStack for VS Code, with the bundled runtime | [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=AetherStack.aetherstack) |
-| Claude Desktop connector | [Releases](https://github.com/piksliviksi/aetherstack-public/releases) |
-| First-time setup and troubleshooting | [Help](help/README.md) |
+## What is new in 0.3.356
 
-Start Docker, install the VS Code extension, and run **AetherStack: Start All Services** from the Command Palette. Then open [Onboarding](http://127.0.0.1:8766/onboarding) and select **Scan this computer**.
+- Generate a project or global Ground Truth library from a folder. Scanned PDFs use local OCR, and each map points back to its source.
+- Review preset decisions, claim coverage and reported tokens in Setup. Run presets from Claude Desktop or Cowork.
 
-Release notes and connector downloads are available on [GitHub Releases](https://github.com/piksliviksi/aetherstack-public/releases). Report an issue through [GitHub Issues](https://github.com/piksliviksi/aetherstack-public/issues). Include your platform, AetherStack version, and the affected preset or component.
+## Install
+
+- **VS Code** — [Install from Marketplace](https://marketplace.visualstudio.com/items?itemName=AetherStack.aetherstack) or [download the VSIX](https://github.com/piksliviksi/aetherstack-public/releases/download/v0.3.356/aetherstack-0.3.356.vsix).
+- **Claude Desktop first install** — [Download setup](https://github.com/piksliviksi/aetherstack-public/releases/download/v0.3.356/AetherStack-Desktop-Setup.zip), extract the archive and run the installer for your platform.
+- **Claude Desktop with a running Hub** — [Install the MCP connector](https://github.com/piksliviksi/aetherstack-public/releases/download/v0.3.356/AetherStack.mcpb). For Cowork, [upload the plugin ZIP](https://github.com/piksliviksi/aetherstack-public/releases/download/v0.3.356/AetherStack-plugin.zip).
+
+Open [Onboarding](http://127.0.0.1:8766/onboarding) to scan your computer. Use [Setup](http://127.0.0.1:8766/) to select models, generate a library and inspect session decisions.
+
+[Setup help](https://github.com/piksliviksi/aetherstack-public/tree/main/help) · [Release files and checksums](https://github.com/piksliviksi/aetherstack-public/releases/latest) · [Report an issue](https://github.com/piksliviksi/aetherstack-public/issues)

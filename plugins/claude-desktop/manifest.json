@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "aetherstack-projects",
   "display_name": "AetherStack Projects",
-  "version": "0.3.353",
+  "version": "0.3.356",
   "description": "Run AetherStack presets for coding and other tasks, work with shared projects, and ask Ground Truth questions.",
   "author": { "name": "AetherStack" },
   "license": "PolyForm-Noncommercial-1.0.0",
@@ -15,11 +15,17 @@
       "args": ["${__dirname}/server.cjs"],
       "env": {
         "AETHER_DESKTOP_HUB_PORT": "${user_config.hub_port}",
-        "AETHER_DESKTOP_HUB_TOKEN": "${user_config.hub_token}"
+        "AETHER_DESKTOP_HUB_TOKEN": "${user_config.hub_token}",
+        "AETHER_SCOPE_REPO": "${user_config.scope_repo}",
+        "AETHER_SCOPE_PROJECT": "${user_config.scope_project}",
+        "AETHER_SCOPE_LIBRARY": "${user_config.scope_library}"
       }
     }
   },
   "user_config": {
+    "scope_repo": { "type": "directory", "title": "Project repository", "description": "Optional Git checkout for local planning and session traces with any preset. Requires Git and Python 3.9 or later.", "required": false },
+    "scope_project": { "type": "string", "title": "Ground Truth project", "description": "Optional shared Hub project for the selected repository.", "required": false },
+    "scope_library": { "type": "directory", "title": "Ground Truth Markdown directory", "description": "Optional additional local library for scoped coding.", "required": false },
     "hub_port": {
       "type": "number",
       "title": "Local Hub port",
