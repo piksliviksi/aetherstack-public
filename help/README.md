@@ -27,7 +27,7 @@ The Hub reserves tokens before each attempt. Parallel calls share the allowance.
 
 ## Start with Claude Desktop
 
-Download the [standalone setup bundle](https://github.com/piksliviksi/aetherstack-public/releases/download/v0.4.1/AetherStack-Desktop-Setup.zip), extract it, and run **Install AetherStack.cmd** on Windows or **Install AetherStack.command** on macOS and Linux. If your Hub is already running, install the connector from [the release](https://github.com/piksliviksi/aetherstack-public/releases/tag/v0.3.356).
+Download the [standalone setup bundle](https://github.com/piksliviksi/aetherstack-public/releases/download/v0.4.2/AetherStack-Desktop-Setup.zip), extract it, and run **Install AetherStack.cmd** on Windows or **Install AetherStack.command** on macOS and Linux. If your Hub is already running, install the connector from [the release](https://github.com/piksliviksi/aetherstack-public/releases/tag/v0.4.2).
 
 ## Choose how to answer
 

@@ -2,13 +2,13 @@
 
 Run local models and authenticated AI providers through one Hub. Choose one model for Auto or a team preset for a synthesized answer.
 
-## 0.4.2 release candidate
+## What is new in 0.4.2
 
 A preset can share an output-token limit across the lead, parallel workers, retries, review and synthesis. Team Server administrators can set a limit per user or project. A request can lower the allowance. See [setting output-token limits](help/README.md#output-token-limits-in-042).
 
 A run that runs out of tokens or requires a host CLI that cannot enforce the limit returns **Incomplete**. Check the terminal result before relying on an answer. The cap applies to generated tokens. Prompt tokens and monetary spend are separate.
 
-The downloads below remain on the latest published release while 0.4.2 is being checked.
+All eight CI jobs passed. End-to-end verification of all 17 presets in the installed CLI and Claude Desktop remains incomplete.
 
 ## What is new in 0.4.1
 
@@ -17,9 +17,9 @@ The downloads below remain on the latest published release while 0.4.2 is being 
 
 ## Install
 
-- **VS Code** — [Install from Marketplace](https://marketplace.visualstudio.com/items?itemName=AetherStack.aetherstack) or [download the VSIX](https://github.com/piksliviksi/aetherstack-public/releases/download/v0.4.1/aetherstack-0.4.1.vsix).
-- **Claude Desktop first install** — [Download setup](https://github.com/piksliviksi/aetherstack-public/releases/download/v0.4.1/AetherStack-Desktop-Setup.zip), extract the archive and run the installer for your platform.
-- **Claude Desktop with a running Hub** — [Install the MCP connector](https://github.com/piksliviksi/aetherstack-public/releases/download/v0.4.1/AetherStack.mcpb). For Cowork, [upload the plugin ZIP](https://github.com/piksliviksi/aetherstack-public/releases/download/v0.4.1/AetherStack-plugin.zip).
+- **VS Code** — [Install from Marketplace](https://marketplace.visualstudio.com/items?itemName=AetherStack.aetherstack) or [download the VSIX](https://github.com/piksliviksi/aetherstack-public/releases/download/v0.4.2/aetherstack-0.4.2.vsix).
+- **Claude Desktop first install** — [Download setup](https://github.com/piksliviksi/aetherstack-public/releases/download/v0.4.2/AetherStack-Desktop-Setup.zip), extract the archive and run the installer for your platform.
+- **Claude Desktop with a running Hub** — [Install the MCP connector](https://github.com/piksliviksi/aetherstack-public/releases/download/v0.4.2/AetherStack.mcpb). For Cowork, [upload the plugin ZIP](https://github.com/piksliviksi/aetherstack-public/releases/download/v0.4.2/AetherStack-plugin.zip).
 
 Open [Onboarding](http://127.0.0.1:8766/onboarding) to scan your computer. Use [Setup](http://127.0.0.1:8766/) to select models, generate a library and inspect session decisions.
 
