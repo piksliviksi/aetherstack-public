@@ -1,5 +1,22 @@
 # AetherStack Help
 
+## Output-token limits in 0.4.2
+
+In an authenticated Team Server, open **Admin → Usage limits**. Select a user or project, enter the ID and tenant, set **Output tokens per run**, then save. Use `*` for all users or projects of that kind. Saving replaces the rule, so include any time and concurrency limits to retain.
+
+For a single preset request on Desktop or Team Server, include a positive integer in the request body. For example, send this JSON to `POST /api/services/ground-truth/run` on a Hub with the required local models configured.
+
+```json
+{
+  "goal": "Summarize this observation in one sentence. The sensor recorded 18 degrees at noon.",
+  "output_tokens_per_run": 8000
+}
+```
+
+The smallest applicable limit wins. With a 12000-token project limit, this example uses 8000. Without an applicable limit, existing behavior continues.
+
+The Hub reserves tokens before each attempt. Parallel calls share the allowance. Failed or unmetered attempts retain their reservations. The result reports the ceiling and charged amount in `output_token_budget`. A length stop, an exhausted allowance or a host CLI that cannot enforce a limit makes the run **Incomplete**. Choose a provider that honors output limits. Input tokens, background processing, daily quotas and monetary costs are outside this control.
+
 ## Get started
 
 1. Install and start [Docker Desktop or Docker Engine](https://docs.docker.com/get-started/get-docker/) with Docker Compose.

@@ -2,6 +2,14 @@
 
 Run local models and authenticated AI providers through one Hub. Choose one model for Auto or a team preset for a synthesized answer.
 
+## 0.4.2 release candidate
+
+A preset can share an output-token limit across the lead, parallel workers, retries, review and synthesis. Team Server administrators can set a limit per user or project. A request can lower the allowance. See [setting output-token limits](help/README.md#output-token-limits-in-042).
+
+A run that runs out of tokens or requires a host CLI that cannot enforce the limit returns **Incomplete**. Check the terminal result before relying on an answer. The cap applies to generated tokens. Prompt tokens and monetary spend are separate.
+
+The downloads below remain on the latest published release while 0.4.2 is being checked.
+
 ## What is new in 0.4.1
 
 - Code Map: a read-only index of C++ code for model workers. Look up a folder map, a symbol with its calls, or exact lines; every answer names the file revision it came from and says whether a name was found, is absent, or lies outside the indexed folder. Available to the agent loop, the Hub MCP server, the HTTP API and the terminal (`aetherstack code`).
