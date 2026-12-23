@@ -1,8 +1,0 @@
-The Kratt Free AI-Slop CLI (v0.3.0)
-https://thekratt.com
-
-Third-Party & Conceptual Notices:
-- Several static analysis concepts in kratt_slop.py (failure-as-success detection,
-  ignored security inputs, return-in-finally, placeholder security gates, undeclared imports,
-  and reason-required suppression ledgers) were inspired by flamehaven01/AI-SLOP-Detector
-  (MIT License) and implemented clean-room in pure Python 3 standard library.
