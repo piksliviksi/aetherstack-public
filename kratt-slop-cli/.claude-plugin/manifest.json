@@ -1,0 +1,18 @@
+{
+  "name": "kratt-slop",
+  "version": "0.3.0",
+  "description": "The Kratt Free AI-Slop CLI & MCP Detector — offline 17-rule AST code-integrity checks (SLOP-001..SLOP-017).",
+  "homepage": "https://thekratt.com",
+  "repository": "https://github.com/piksliviksi/aetherstack-public",
+  "skills": [
+    "skills/kratt-slop/SKILL.md"
+  ],
+  "mcpServers": {
+    "kratt-slop": {
+      "command": "kratt-slop",
+      "args": [
+        "--mcp"
+      ]
+    }
+  }
+}
