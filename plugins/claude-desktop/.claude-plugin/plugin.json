@@ -3,7 +3,6 @@
   "version": "0.4.3",
   "description": "Run AetherStack presets for coding and other tasks, work with shared projects, and ask Ground Truth questions.",
   "author": { "name": "AetherStack" },
-  "icon": "./icon.png",
   "mcpServers": {
     "aetherstack-projects": {
       "command": "node",

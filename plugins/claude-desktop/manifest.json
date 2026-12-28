@@ -6,7 +6,6 @@
   "description": "Run AetherStack presets for coding and other tasks, work with shared projects, and ask Ground Truth questions.",
   "author": { "name": "AetherStack" },
   "license": "PolyForm-Noncommercial-1.0.0",
-  "icon": "icon.png",
   "tools_generated": true,
   "server": {
     "type": "node",
